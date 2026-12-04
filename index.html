@@ -83,12 +83,18 @@ h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spac
 .credit{text-align:center;margin:28px auto 0;font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.06em;color:#a8e2ff;-webkit-font-smoothing:antialiased;text-shadow:0 0 1px #00a0ff,0 0 4px rgba(0,160,255,.85);animation:creditPulse 3.6s ease-in-out infinite;}
 @keyframes creditPulse{0%,100%{opacity:.85;text-shadow:0 0 1px #00a0ff,0 0 3px rgba(0,160,255,.6);}50%{opacity:1;text-shadow:0 0 1px #00b4ff,0 0 4px rgba(0,180,255,.95),0 0 9px rgba(0,160,255,.55);}}
 @media (prefers-reduced-motion:reduce){.credit{animation:none;}}
+.net{font-family:'Orbitron',monospace;font-size:.5rem;font-weight:700;letter-spacing:.14em;margin:2px 0 8px;animation:netPulse 2.4s ease-in-out infinite;}
+.net.on{color:#00ff88;text-shadow:0 0 1px #00ff88,0 0 5px rgba(0,255,136,.8);}
+.net.off{color:#ff4466;text-shadow:0 0 1px #ff4466,0 0 5px rgba(255,68,102,.8);}
+@keyframes netPulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+@media (prefers-reduced-motion:reduce){.net{animation:none;}}
 
 </style>
 </head>
 <body>
 <header>
-  <div class="topbar"><span class="ver">v1.7Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
+  <div class="topbar"><span class="ver">v1.8Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
+  <div class="net on" id="net-status">● CONNECTED</div>
   <h1>🍽️ FOOD</h1>
   <div class="hline"></div>
 </header>
@@ -435,6 +441,14 @@ for(var j=0;j<28;j++){
 document.body.appendChild(S);
 var h=document.querySelector('header .hline');
 if(h){var t=document.createElement('div');t.id='xm-tree';t.textContent='\uD83C\uDF84 \uD83C\uDF81 \uD83C\uDF84';h.parentNode.insertBefore(t,h.nextSibling);}
+})();
+</script>
+<script>
+(function(){
+var e=document.getElementById('net-status');
+if(!e)return;
+function U(){var on=navigator.onLine!==false;e.className='net '+(on?'on':'off');e.textContent=on?'\u25CF CONNECTED':'\u25CF OFFLINE';}
+window.addEventListener('online',U);window.addEventListener('offline',U);U();
 })();
 </script>
 </body>
