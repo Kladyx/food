@@ -93,7 +93,7 @@ h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spac
 </head>
 <body>
 <header>
-  <div class="topbar"><span class="ver">v1.8Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
+  <div class="topbar"><span class="ver">v1.9Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
   <div class="net on" id="net-status">● CONNECTED</div>
   <h1>🍽️ FOOD</h1>
   <div class="hline"></div>
@@ -449,6 +449,21 @@ var e=document.getElementById('net-status');
 if(!e)return;
 function U(){var on=navigator.onLine!==false;e.className='net '+(on?'on':'off');e.textContent=on?'\u25CF CONNECTED':'\u25CF OFFLINE';}
 window.addEventListener('online',U);window.addEventListener('offline',U);U();
+})();
+</script>
+<script>
+(function(){
+/* v1.9Fo: zápis času posledního otevření do Firebase (max 1x za hodinu, print=silent = bez downloadu) */
+try{
+  var K='foodLastPing',now=Date.now(),last=0;
+  try{last=parseInt(localStorage.getItem(K)||'0',10)||0;}catch(e){}
+  if(now-last<3600000||navigator.onLine===false||typeof fetch!=='function')return;
+  var txt;
+  try{txt=new Date(now).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'});}catch(e){txt=new Date(now).toISOString();}
+  fetch('https://kladyxland-default-rtdb.europe-west1.firebasedatabase.app/foodPosledniPouziti.json?print=silent',{method:'PUT',body:JSON.stringify(txt),keepalive:true})
+  .then(function(r){if(r&&r.ok){try{localStorage.setItem(K,String(now));}catch(e){}}})
+  .catch(function(){});
+}catch(e){}
 })();
 </script>
 </body>
