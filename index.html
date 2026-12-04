@@ -81,7 +81,7 @@ h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spac
 </head>
 <body>
 <header>
-  <div class="topbar"><span class="ver">v1.1Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
+  <div class="topbar"><span class="ver">v1.2Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
   <h1>🍽️ FOOD</h1>
   <div class="hline"></div>
 </header>
@@ -382,5 +382,52 @@ RL();SS('💾 V telefonu','#f39c12');
 #app-stars{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
 </style>
 <script>(function(){if(document.getElementById('app-stars'))return;var c=document.createElement('div');c.id='app-stars';document.body.appendChild(c);for(var i=0;i<40;i++){var s=document.createElement('div');s.className='star-container'+(Math.random()>.7?' big':'');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(1.5+Math.random()*2)+'s';c.appendChild(s);}})();</script>
+<style>
+/* VÁNOČNÍ DEKORACE – vypnutí: v bloku níže nastav XMAS=false */
+body.xmas{padding-top:34px;}
+#xm-lights{position:fixed;top:0;left:0;right:0;height:30px;pointer-events:none;z-index:3;}
+#xm-lights:before{content:"";position:absolute;top:3px;left:0;right:0;height:1px;background:rgba(200,216,232,.25);}
+.xm-b{position:absolute;width:7px;height:10px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:xmBlink 1.6s ease-in-out infinite;}
+@keyframes xmBlink{0%,100%{opacity:.35;}50%{opacity:1;}}
+#xm-snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.xm-f{position:absolute;top:-12px;color:#fff;opacity:.7;text-shadow:0 0 4px rgba(255,255,255,.6);animation:xmFall linear infinite;will-change:transform;}
+@keyframes xmFall{0%{transform:translate3d(0,-5vh,0);}50%{transform:translate3d(18px,55vh,0);}100%{transform:translate3d(-8px,108vh,0);}}
+#xm-tree{text-align:center;font-size:1.1rem;letter-spacing:.35em;margin:6px 0 10px;}
+@media (prefers-reduced-motion:reduce){.xm-f,.xm-b{animation:none;}}
+</style>
+<script>
+(function(){
+var XMAS=true;
+if(!XMAS||document.getElementById('xm-lights'))return;
+document.body.classList.add('xmas');
+var cols=['#ff4466','#00ff88','#ffd54a','#00a0ff'];
+var L=document.createElement('div');L.id='xm-lights';
+for(var i=0;i<18;i++){
+  var b=document.createElement('span');b.className='xm-b';
+  var c=cols[i%4];
+  b.style.left=(i*(100/17))+'%';
+  b.style.marginLeft=(i===17?'-7px':(i===0?'0px':'-3px'));
+  b.style.top=(4+Math.round(5*Math.sin(i*Math.PI/8.5)))+'px';
+  b.style.background=c;
+  b.style.boxShadow='0 0 7px '+c;
+  b.style.animationDelay=(i%4)*0.4+'s';
+  L.appendChild(b);
+}
+document.body.appendChild(L);
+var S=document.createElement('div');S.id='xm-snow';
+for(var j=0;j<28;j++){
+  var f=document.createElement('span');f.className='xm-f';
+  f.textContent=Math.random()>.5?'\u2744':'\u2022';
+  f.style.left=Math.random()*100+'%';
+  f.style.fontSize=(7+Math.random()*9)+'px';
+  f.style.animationDuration=(9+Math.random()*10)+'s';
+  f.style.animationDelay=(-Math.random()*16)+'s';
+  S.appendChild(f);
+}
+document.body.appendChild(S);
+var h=document.querySelector('header .hline');
+if(h){var t=document.createElement('div');t.id='xm-tree';t.textContent='\uD83C\uDF84 \uD83C\uDF81 \uD83C\uDF84';h.parentNode.insertBefore(t,h.nextSibling);}
+})();
+</script>
 </body>
 </html>
