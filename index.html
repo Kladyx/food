@@ -80,11 +80,15 @@ h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spac
 .bk-row button{flex:1;font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.08em;padding:9px 8px;background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.3);color:#00f5ff;border-radius:5px;cursor:pointer;}
 .bk-note{font-size:.55rem;color:rgba(200,216,232,.4);margin-top:8px;line-height:1.4;}
 
+.credit{text-align:center;margin:28px auto 0;font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.06em;color:#a8e2ff;-webkit-font-smoothing:antialiased;text-shadow:0 0 1px #00a0ff,0 0 4px rgba(0,160,255,.85);animation:creditPulse 3.6s ease-in-out infinite;}
+@keyframes creditPulse{0%,100%{opacity:.85;text-shadow:0 0 1px #00a0ff,0 0 3px rgba(0,160,255,.6);}50%{opacity:1;text-shadow:0 0 1px #00b4ff,0 0 4px rgba(0,180,255,.95),0 0 9px rgba(0,160,255,.55);}}
+@media (prefers-reduced-motion:reduce){.credit{animation:none;}}
+
 </style>
 </head>
 <body>
 <header>
-  <div class="topbar"><span class="ver">v1.3Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
+  <div class="topbar"><span class="ver">v1.7Fo 12/2026</span><span id="sync-dot">💾 V telefonu</span></div>
   <h1>🍽️ FOOD</h1>
   <div class="hline"></div>
 </header>
@@ -121,6 +125,7 @@ h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spac
   </div>
   <div id="arch"></div>
 </div>
+<footer class="credit">Design &amp; Production Michal Kovalčík (Kladyxland) <span style="white-space:nowrap">2026-27</span></footer>
 <script>
 (function(){
 var MN=['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'];
